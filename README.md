@@ -76,10 +76,11 @@ index=main source="*tcp.log"
 * **Severity:** `High` (Added to Splunk Triggered Alerts)
 
 ## Screenshots
-![Baseline Network Analysis](screenshots/01-baseline-network-analysis.png)
-![Splunk Network Dashboard](screenshots/02-splunk-network-dashboard.png)
-![Alert Configuration](screenshots/03-alert-configuration.png)
-![Triggered Alert Evidence](screenshots/04-triggered-alert-evidence.png)
+All execution screenshots are available inside the [`screenshots/`](screenshots/) directory:
+* `01-baseline-network-analysis.png` — Baseline TCP network telemetry analysis
+* `02-splunk-network-dashboard.png` — Splunk Dashboard Studio (Threat Table & TCP State Pie Chart)
+* `03-alert-configuration.png` — Scheduled High-Severity alert rule configuration
+* `04-triggered-alert-evidence.png` — Triggered alert evidence in Splunk
 
 ## Key SOC Analyst Takeaways
 * **Log Parsing & Field Extraction:** Converted unstructured Windows CLI outputs into searchable key-value pairs using SPL regex (`rex`) and multi-value expansion (`mvexpand`).
