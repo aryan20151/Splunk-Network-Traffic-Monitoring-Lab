@@ -76,7 +76,7 @@ index=main source="*tcp.log"
 * **Severity:** `High` (Added to Splunk Triggered Alerts)
 
 ## Screenshots
-All execution screenshots are available inside the [`screenshots/`](screenshots/) directory:
+All execution screenshots are available inside the [`screenshots/`](Splunk-Network-Traffic-Monitoring-Lab/screenshots) directory:
 * `01-baseline-network-analysis.png` — Baseline TCP network telemetry analysis
 * `02-splunk-network-dashboard.png` — Splunk Dashboard Studio (Threat Table & TCP State Pie Chart)
 * `03-alert-configuration.png` — Scheduled High-Severity alert rule configuration
