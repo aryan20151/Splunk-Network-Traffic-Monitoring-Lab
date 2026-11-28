@@ -1,0 +1,4 @@
+index=main source="*tcp.log"
+| rex max_match=0 "(?<State>Listen|Established|TimeWait|Bound)"
+| mvexpand State
+| stats count by State

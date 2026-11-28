@@ -1,0 +1,10 @@
+index=main (source="*tcp.log" OR source="*dns*.log")
+| makemv delim="
+" _raw
+| mvexpand _raw
+| rex field=_raw "^(?<LocalAddress>\S+)\s+(?<LocalPort>\d+)\s+(?<RemoteAddress>\S+)\s+(?<RemotePort>\d+)\s+(?<State>\S+)"
+| rex field=_raw "^(?<Domain>\S+)\s+\S+\s+(?<RecordType>A|AAAA|CNAME)\s+\S+\s+\S+\s+\d+\s+\d+\s+(?<Resolved_IP>\S+)"
+| where (RemotePort=4444 OR RemotePort=1337 OR RemotePort=5555 OR RemoteAddress="185.220.101.5") OR (match(Domain, "\.(ru|tk|xyz|top)\$") OR Resolved_IP="185.220.101.5")
+| eval Threat_Type=if(isnotnull(RemotePort), "Suspicious C2 Outbound Port (" . RemotePort . ")", "Malicious C2 Domain Lookup (" . Domain . ")")
+| eval Indicator=coalesce(RemoteAddress, Domain)
+| table _time, source, Threat_Type, Indicator, State, Resolved_IP
